@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculatrice Scientifique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f8f9fa;
+        }
+
+        .calculator {
+            background-color: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            width: 480px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        #display {
+            width: 100%;
+            height: 45px;
+            margin-bottom: 15px;
+            background-color: #eef2f5;
+            border: 1px solid #ccc;
+            font-size: 20px;
+            text-align: left; 
+            padding: 10px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        button {
+            height: 38px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background-color: #f1f1f1;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+        }
+        .btn-gray { background-color: #999; color: white; border-color: #888; }
+        .btn-gray:hover { background-color: #888; }
+        
+        button:hover { background-color: #e2e2e2; }
+        .empty { visibility: hidden; }
+        .btn-equal { background-color: #999; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="grid">
+        <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+        <button onclick="add('(', '(')" class="btn-gray">(</button>
+        <button onclick="add(')', ')')" class="btn-gray">)</button>
+        <button onclick="add('%', '/100')" class="btn-gray">%</button>
+        <button onclick="clearScreen()" class="btn-gray">CE</button>
+
+        <button onclick="add('inv(', '1/(')" class="btn-gray">Inv</button>
+        <button onclick="add('sin(', 'Math.sin(')" class="btn-gray">sin</button>
+        <button onclick="add('ln(', 'Math.log(')" class="btn-gray">ln</button>
+        <button onclick="add('7', '7')">7</button>
+        <button onclick="add('8', '8')">8</button>
+        <button onclick="add('9', '9')">9</button>
+        <button onclick="add('÷', '/')" class="btn-gray">÷</button>
+
+        <button onclick="add('π', 'Math.PI')" class="btn-gray">π</button>
+        <button onclick="add('cos(', 'Math.cos(')" class="btn-gray">cos</button>
+        <button onclick="add('log(', 'Math.log10(')" class="btn-gray">log</button>
+        <button onclick="add('4', '4')">4</button>
+        <button onclick="add('5', '5')">5</button>
+        <button onclick="add('6', '6')">6</button>
+        <button onclick="add('×', '*')" class="btn-gray">×</button>
+
+        <button onclick="add('e', 'Math.E')" class="btn-gray">e</button>
+        <button onclick="add('tan(', 'Math.tan(')" class="btn-gray">tan</button>
+        <button onclick="add('√(', 'Math.sqrt(')" class="btn-gray">√</button>
+        <button onclick="add('3', '3')">3</button>
+        <button onclick="add('2', '2')">2</button>
+        <button onclick="add('1', '1')">1</button>
+        <button onclick="add('-', '-')" class="btn-gray">-</button>
+
+        <button onclick="add('EXP', '*10**')" class="btn-gray">EXP</button>
+        <button onclick="add('²', '**2')" class="btn-gray">x²</button>
+        <button onclick="add('^', '**')" class="btn-gray">x^</button>
+        <button onclick="add('.', '.')" class="btn-gray">.</button>
+        <button onclick="add('0', '0')">0</button>
+        <button onclick="calculate()" class="btn-equal">=</button>
+        <button onclick="add('+', '+')" class="btn-gray">+</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    let realExpression = ''; 
+    function add(viewValue, mathValue) {
+        display.value += viewValue;
+        realExpression += mathValue;
+    }
+
+    function clearScreen() {
+        display.value = '';
+        realExpression = '';
+    }
+
+    function calculate() {
+        try {
+            let open = (realExpression.match(/\(/g) || []).length;
+            let close = (realExpression.match(/\)/g) || []).length;
+            while(open > close) {
+                realExpression += ')';
+                display.value += ')';
+                close++;
+            }
+
+            let result = eval(realExpression);
+            display.value = result;
+            realExpression = result.toString();
+        } catch (e) {
+            display.value = 'Erreur';
+            realExpression = '';
+        }
+    }
+</script>
+
+</body>
+</html>

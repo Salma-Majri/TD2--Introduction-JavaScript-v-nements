@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 1 : Permutation</title>
+    
+</head>
+<body>
+    
+    <input type="text" id="text1">
+    <br/><br/>
+    <input type="text" id="text2">
+    <br/><br/>
+    <button onclick="permuter()">Permuter</button>
+
+    <script>
+        function permuter() {
+            let champ1 = document.getElementById("text1");
+            let champ2 = document.getElementById("text2");
+            let temp = champ1.value;
+            champ1.value = champ2.value;
+            champ2.value = temp;
+        }
+    </script>
+
+</body>
+</html>
